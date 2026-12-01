@@ -437,11 +437,37 @@ body.zen #right-aside { display: none; }
 #doctoc-list .toc-l3, #doctoc-list .toc-l4 { padding-left: 19px; font-size: 12px; }
 
 .prov-sec { margin: 0 0 18px 8px; }
-.prov-title { font-size: 11px; font-weight: 650; color: var(--muted); margin: 0 0 6px; }
-.prov-link { display: block; padding: 5px 0; color: var(--fg-soft); font-size: 12.5px; line-height: 1.45; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.prov-title { font-size: 11px; font-weight: 680; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 7px; text-transform: uppercase; }
+.prov-link { display: block; padding: 6px 0; color: var(--fg-soft); font-size: 12.5px; line-height: 1.45; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
 .prov-link:last-child { border-bottom: 0; }
 .prov-link:hover { color: var(--accent); }
-.prov-link small { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+.prov-link small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.ref-item {
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.ref-item:last-child { border-bottom: 0; }
+.ref-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+.ref-badge {
+  display: inline-block;
+  font-family: "SF Mono", Menlo, ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--fg-soft);
+  border: 1px solid var(--line);
+}
+.ref-badge.papers { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 26%, transparent); }
+.ref-badge.github { color: #0f766e; background: color-mix(in srgb, #14b8a6 12%, transparent); border-color: color-mix(in srgb, #14b8a6 28%, transparent); }
+.ref-badge.datasets { color: #b45309; background: color-mix(in srgb, #f59e0b 12%, transparent); border-color: color-mix(in srgb, #f59e0b 28%, transparent); }
+.ref-ext { font-size: 11px; color: var(--muted); font-weight: 600; flex: none; }
+.ref-ext:hover { color: var(--accent); }
+.ref-title { display: block; font-size: 12.5px; font-weight: 600; color: var(--fg-soft); line-height: 1.45; }
+.ref-title:hover { color: var(--accent); }
+.ref-meta { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; font-family: "SF Mono", Menlo, ui-monospace, monospace; word-break: break-word; }
 .prov-promote { padding-top: 4px; }
 .prov-promote input { width: 100%; border: 1px solid var(--line); background: var(--bg-elev); border-radius: 7px; padding: 6px 8px; font-size: 12.5px; margin: 6px 0 8px; outline: none; }
 .prov-promote input:focus { border-color: var(--accent); }

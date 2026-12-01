@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-label="行业两条主流跨帧时序记忆路线对比：稠密BEV网格记忆 vs 稀疏对象记忆队列">
+  <defs>
+    <style>
+      .f { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+      .title { font-size: 17px; font-weight: 700; fill: #24211c; }
+      .sub { font-size: 13px; font-weight: 700; fill: #24211c; }
+      .lbl { font-size: 11.5px; fill: #4a443b; }
+      .muted { font-size: 10.5px; fill: #7e776c; }
+    </style>
+    <linearGradient id="bg-t3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdfcf9"/>
+      <stop offset="100%" stop-color="#f7f4ec"/>
+    </linearGradient>
+    <marker id="m3-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="m3-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8 z" fill="#db2777"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="912" height="392" rx="16" fill="url(#bg-t3)" stroke="#e6dfd1" stroke-width="1.2"/>
+  <text x="460" y="34" text-anchor="middle" class="f title">全行业视角：跨帧记忆到底“存什么”？（稠密网格 vs 稀疏对象队列）</text>
+
+  <!-- ==================== 左：稠密 BEV 网格记忆（BEVFormer） ==================== -->
+  <rect x="24" y="54" width="428" height="324" rx="14" fill="#ffffff" stroke="#e6dfd1" stroke-width="1.2"/>
+  <rect x="24" y="54" width="428" height="38" rx="14" fill="#f3e8ff"/>
+  <rect x="24" y="78" width="428" height="14" fill="#f3e8ff"/>
+  <text x="42" y="78" class="f sub" fill="#5b21b6">流派 A：稠密 BEV 网格记忆（代表：BEVFormer）</text>
+
+  <!-- 上一帧整张棋盘 -->
+  <g transform="translate(46, 110)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#fbfaf6" stroke="#c4b5fd" stroke-width="1.4"/>
+    <line x1="30" y1="0" x2="30" y2="120" stroke="#ede9fe"/>
+    <line x1="60" y1="0" x2="60" y2="120" stroke="#ede9fe"/>
+    <line x1="90" y1="0" x2="90" y2="120" stroke="#ede9fe"/>
+    <line x1="0" y1="30" x2="120" y2="30" stroke="#ede9fe"/>
+    <line x1="0" y1="60" x2="120" y2="60" stroke="#ede9fe"/>
+    <line x1="0" y1="90" x2="120" y2="90" stroke="#ede9fe"/>
+    <!-- 少量高亮物体，大部分是空路面 -->
+    <rect x="31" y="31" width="28" height="28" fill="#a855f7" fill-opacity="0.7" rx="3"/>
+    <rect x="91" y="61" width="28" height="28" fill="#7c3aed" fill-opacity="0.7" rx="3"/>
+    <text x="60" y="138" text-anchor="middle" class="f muted">整张 Bₜ₋₁（如 200×200）</text>
+  </g>
+
+  <!-- 中间箭头 -->
+  <line x1="176" y1="170" x2="254" y2="170" stroke="#7c3aed" stroke-width="2" marker-end="url(#m3-p)"/>
+  <text x="215" y="158" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#5b21b6">整图 Warp</text>
+  <text x="215" y="186" text-anchor="middle" class="f muted">+ 时序自注意力</text>
+
+  <!-- 当前帧整张棋盘 -->
+  <g transform="translate(264, 110)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <line x1="30" y1="0" x2="30" y2="120" stroke="#ddd6fe"/>
+    <line x1="60" y1="0" x2="60" y2="120" stroke="#ddd6fe"/>
+    <line x1="90" y1="0" x2="90" y2="120" stroke="#ddd6fe"/>
+    <line x1="0" y1="30" x2="120" y2="30" stroke="#ddd6fe"/>
+    <line x1="0" y1="60" x2="120" y2="60" stroke="#ddd6fe"/>
+    <line x1="0" y1="90" x2="120" y2="90" stroke="#ddd6fe"/>
+    <rect x="31" y="61" width="28" height="28" fill="#7c3aed" rx="3"/>
+    <rect x="91" y="91" width="28" height="28" fill="#6b21d6" rx="3"/>
+    <text x="60" y="138" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#5b21b6">当前帧全空间 Bₜ</text>
+  </g>
+
+  <!-- 左总结框 -->
+  <rect x="42" y="268" width="392" height="94" rx="10" fill="#faf8f3" stroke="#ece6da"/>
+  <text x="56" y="290" class="f" font-size="11.5" font-weight="700" fill="#15803d">✓ 优势：保留全空间稠密信息</text>
+  <text x="68" y="308" class="f lbl">天然契合 3D 占用预测（Occ）、车道线建图等全场景任务。</text>
+  <text x="56" y="330" class="f" font-size="11.5" font-weight="700" fill="#b45309">△ 代价：空路面也跟着每帧搬运</text>
+  <text x="68" y="348" class="f lbl">显存与计算量随 BEV 网格分辨率平方级上升。</text>
+
+  <!-- ==================== 右：稀疏对象记忆队列（StreamPETR） ==================== -->
+  <rect x="468" y="54" width="428" height="324" rx="14" fill="#ffffff" stroke="#e6dfd1" stroke-width="1.2"/>
+  <rect x="468" y="54" width="428" height="38" rx="14" fill="#fdf2f8"/>
+  <rect x="468" y="78" width="428" height="14" fill="#fdf2f8"/>
+  <text x="486" y="78" class="f sub" fill="#9d174d">流派 B：稀疏对象记忆队列（代表：StreamPETR）</text>
+
+  <!-- 历史对象队列（4帧 x Top-K） -->
+  <g transform="translate(490, 110)">
+    <rect x="0" y="0" width="144" height="120" rx="8" fill="#fdf2f8" fill-opacity="0.55" stroke="#f472b6" stroke-width="1.4"/>
+    <text x="72" y="20" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#9d174d">Memory Queue</text>
+    <rect x="14" y="30" width="116" height="22" rx="5" fill="#fff" stroke="#f9a8d4"/>
+    <text x="72" y="45" text-anchor="middle" class="mono" font-size="10" fill="#9d174d">t-1: Top-K 对象</text>
+    <rect x="14" y="58" width="116" height="22" rx="5" fill="#fff" stroke="#f9a8d4"/>
+    <text x="72" y="73" text-anchor="middle" class="mono" font-size="10" fill="#9d174d">t-2: Top-K 对象</text>
+    <rect x="14" y="86" width="116" height="22" rx="5" fill="#fff" stroke="#fbcfe8"/>
+    <text x="72" y="101" text-anchor="middle" class="mono" font-size="10" fill="#7e776c">t-3, t-4: 4帧×256</text>
+    <text x="72" y="138" text-anchor="middle" class="f muted">只存: 特征/中心/速度/姿态</text>
+  </g>
+
+  <!-- 中间箭头 -->
+  <line x1="642" y1="170" x2="722" y2="170" stroke="#db2777" stroke-width="2" marker-end="url(#m3-k)"/>
+  <text x="682" y="156" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#9d174d">坐标对齐</text>
+  <text x="682" y="186" text-anchor="middle" class="mono" font-size="10" fill="#9d174d">+ MLN 运动编码</text>
+
+  <!-- 当前查询解码 -->
+  <g transform="translate(730, 110)">
+    <rect x="0" y="0" width="144" height="120" rx="8" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+    <text x="72" y="24" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#9d174d">当前帧对象查询</text>
+    <circle cx="42" cy="60" r="10" fill="#db2777"/>
+    <text x="42" y="64" text-anchor="middle" class="f" font-size="9.5" fill="#fff">车1</text>
+    <circle cx="98" cy="54" r="10" fill="#7c3aed"/>
+    <text x="98" y="58" text-anchor="middle" class="f" font-size="9.5" fill="#fff">车2</text>
+    <circle cx="72" cy="94" r="9" fill="#f472b6"/>
+    <text x="72" y="98" text-anchor="middle" class="f" font-size="9" fill="#fff">人</text>
+    <text x="72" y="138" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#9d174d">轻快长时序 3D 检测</text>
+  </g>
+
+  <!-- 右总结框 -->
+  <rect x="486" y="268" width="392" height="94" rx="10" fill="#faf8f3" stroke="#ece6da"/>
+  <text x="500" y="290" class="f" font-size="11.5" font-weight="700" fill="#15803d">✓ 优势：扔掉空路面，轻快且易做多帧</text>
+  <text x="512" y="308" class="f lbl">只传高分对象状态，不缓存历帧完整图像/网格特征。</text>
+  <text x="500" y="330" class="f" font-size="11.5" font-weight="700" fill="#9d174d">⚠ 边界：传播查询 ≠ 外部持久跟踪 ID</text>
+  <text x="512" y="348" class="f lbl">想拿稳定轨迹 ID，还需接跟踪器或 Sparse4D v3 实例 ID 机制。</text>
+</svg>

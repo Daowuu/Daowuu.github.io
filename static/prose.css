@@ -156,22 +156,59 @@ details.callout[open] > .callout-title::after { content: "收起"; }
 .callout[data-callout="info"] > .callout-title { color: var(--info-fg); }
 .callout[data-callout="info"] > .callout-title::before { content: "📚"; }
 
-/* 表格 */
-.table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; margin: 1.5em 0; }
+/* 学术三线表（Booktabs 风格：顶底实线 + 表头细线，去繁杂竖线） */
+.table-wrap { overflow-x: auto; max-width: 100%; border-top: 1.8px solid var(--fg-soft); border-bottom: 1.8px solid var(--fg-soft); border-left: 0; border-right: 0; border-radius: 0; margin: 1.6em 0; }
 #body table { border-collapse: collapse; font-size: 0.89em; line-height: 1.65; width: 100%; }
-#body th, #body td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 9px 13px; vertical-align: top; }
-#body th:last-child, #body td:last-child { border-right: 0; }
+#body th, #body td { border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent); border-right: 0; padding: 9px 12px; vertical-align: top; }
 #body tr:last-child td { border-bottom: 0; }
-#body th { background: var(--panel); font-weight: 650; text-align: left; white-space: nowrap; }
-#body td { min-width: 7em; }
+#body th { background: color-mix(in srgb, var(--panel) 55%, transparent); border-bottom: 1.2px solid var(--line-strong); font-weight: 680; text-align: left; color: var(--fg); }
+#body td { min-width: 6.5em; }
 #body tbody tr:hover { background: color-mix(in srgb, var(--panel) 55%, transparent); }
 
-/* 数学公式与双链 */
-.math-display { display: block; max-width: 100%; overflow-x: auto; text-align: center; margin: 1.35em 0; padding: 0.2em 0; }
+/* 数学公式（独立公式自动 LaTeX 右对齐编号 (1), (2)...）与双链 */
+#body { counter-reset: eq; }
+.math-display {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: center;
+  margin: 1.45em 0;
+  padding: 0.35em 3.2em;
+  counter-increment: eq;
+}
+.math-display::after {
+  content: "(" counter(eq) ")";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "SF Mono", Menlo, ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
 .math-inline { white-space: nowrap; }
 .wl { border-bottom: 1px dashed color-mix(in srgb, var(--link) 50%, transparent); padding-bottom: 1px; cursor: pointer; }
 .wl:hover { border-bottom-style: solid; }
 .wl.broken, .wl.outside { color: var(--muted); border-bottom: 0; cursor: default; }
+
+/* 学术文献眉栏微标 */
+.cite-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+  color: var(--accent);
+  border-radius: 99px;
+  padding: 1px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cite-pill:hover { background: var(--accent-soft); }
 
 /* Toy Lab 实验卡片 */
 #lab-section { margin-top: 36px; scroll-margin-top: 72px; }

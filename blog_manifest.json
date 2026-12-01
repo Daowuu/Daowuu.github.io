@@ -1,7 +1,7 @@
 {
-  "built_at": "2026-11-23T09:25:43",
+  "built_at": "2026-12-01T11:49:39",
   "site_url": "https://daowuu.github.io",
-  "count": 1,
+  "count": 2,
   "posts": [
     {
       "slug": "多相机如何形成鸟瞰特征",
@@ -10,6 +10,14 @@
       "category": "智能驾驶",
       "date": "2026-11-22",
       "url": "./#read/%E5%A4%9A%E7%9B%B8%E6%9C%BA%E5%A6%82%E4%BD%95%E5%BD%A2%E6%88%90%E9%B8%9F%E7%9E%B0%E7%89%B9%E5%BE%81"
+    },
+    {
+      "slug": "如何复用上一帧",
+      "card_title": "复用上一帧",
+      "title": "单帧不够看：智驾感知怎么用好“上一帧记忆”？",
+      "category": "智能驾驶",
+      "date": "2026-11-23",
+      "url": "./#read/%E5%A6%82%E4%BD%95%E5%A4%8D%E7%94%A8%E4%B8%8A%E4%B8%80%E5%B8%A7"
     }
   ]
 }

@@ -4,12 +4,19 @@
   <title>Elysia</title>
   <link>https://daowuu.github.io/</link>
   <description></description>
-  <lastBuildDate>Mon, 23 Nov 2026 01:25:43 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 03:49:39 +0000</lastBuildDate>
   <item>
     <title>多相机鸟瞰：几台相机的画面，怎么放进同一张鸟瞰地图？</title>
     <link>https://daowuu.github.io/posts/%E5%A4%9A%E7%9B%B8%E6%9C%BA%E5%A6%82%E4%BD%95%E5%BD%A2%E6%88%90%E9%B8%9F%E7%9E%B0%E7%89%B9%E5%BE%81.html</link>
     <guid>https://daowuu.github.io/posts/%E5%A4%9A%E7%9B%B8%E6%9C%BA%E5%A6%82%E4%BD%95%E5%BD%A2%E6%88%90%E9%B8%9F%E7%9E%B0%E7%89%B9%E5%BE%81.html</guid>
     <description>单目相机很难直接猜准每个像素离车多远，所以 BEVFormer 反过来做——先以自车为中心在地面铺一张空俯视棋盘（BEV），再让每个棋盘格竖起一根带高度锚点的 3D 标尺，主动投影回各台相机画面里，只去落点附近抓取相关特征并拼回自己格子里。 车周通常装着前、左前、右前、后等 6 台环视相机。同一时刻，前向相机拍到邻车尾…</description>
+    <category>智能驾驶</category>
+  </item>
+  <item>
+    <title>复用上一帧：单帧不够看：智驾感知怎么用好“上一帧记忆”？</title>
+    <link>https://daowuu.github.io/posts/%E5%A6%82%E4%BD%95%E5%A4%8D%E7%94%A8%E4%B8%8A%E4%B8%80%E5%B8%A7.html</link>
+    <guid>https://daowuu.github.io/posts/%E5%A6%82%E4%BD%95%E5%A4%8D%E7%94%A8%E4%B8%8A%E4%B8%80%E5%B8%A7.html</guid>
+    <description>单靠当前这一帧照片，纯视觉既算不准旁车的速度，也扛不住半秒钟的短暂遮挡。所以现代智驾感知几乎全是有状态的时序模型——核心只做三件事：先按自车运动把上一帧“搬”到当前坐标系 → 再结合动态物体位移与当前画面融合 → 最后严守“首帧退化、换段清空”的状态边界，绝不让不同场景的历史记忆串台。 上一篇多相机鸟瞰解决了空间问题：…</description>
     <category>智能驾驶</category>
   </item>
 </channel>

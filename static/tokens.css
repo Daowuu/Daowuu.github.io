@@ -113,6 +113,18 @@ body {
   line-height: 1.85;
   -webkit-font-smoothing: antialiased;
 }
+html[data-font="serif"] #body,
+html[data-font="serif"] .blog-ov-excerpt {
+  font-family: "Iowan Old Style", "Charter", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  line-height: 1.92;
+  letter-spacing: 0.008em;
+}
+html[data-font="serif"] #body h1,
+html[data-font="serif"] #body h2,
+html[data-font="serif"] #body h3 {
+  font-family: "Iowan Old Style", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  letter-spacing: -0.012em;
+}
 a { color: var(--link); text-decoration: none; }
 button, input, textarea, select { font: inherit; color: inherit; }
 ::selection { background: var(--accent-soft); color: var(--fg); }

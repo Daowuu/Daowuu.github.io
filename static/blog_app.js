@@ -18,6 +18,8 @@
   const stage = document.getElementById("stage");
   const topicsEl = document.getElementById("topics");
   const tocList = document.getElementById("doctoc-list");
+  const provEl = document.getElementById("aside-prov");
+  const provCount = document.getElementById("prov-count");
   const domainBtn = document.getElementById("domain-btn");
   const domainMenu = document.getElementById("domain-menu");
   const domainList = document.getElementById("domain-list");
@@ -38,7 +40,7 @@
   let ovCat = "all";
   let ovQuery = "";
 
-  // ===== 外观设置（与本地阅读器 prefs.js 100% 同步：相同 key、相同字号范围 15–21px、相同标准/宽屏栏宽） =====
+  // ===== 外观设置（与本地研究工作台 prefs.js 100% 同步：相同 key、字号范围 15–21px、衬线字体、栏宽与动图开关） =====
   const THEMES = ["paper", "light", "dark"];
   let fs = Math.max(15, Math.min(21, Number(getLS("elysia-fs", "17")) || 17));
   function setTheme(th) {
@@ -60,6 +62,13 @@
     document.getElementById("width-std")?.classList.toggle("on", !wide);
     document.getElementById("width-wide")?.classList.toggle("on", wide);
   }
+  function setFont(font) {
+    const f = font === "serif" ? "serif" : "sans";
+    document.documentElement.dataset.font = f;
+    setLS("elysia-font", f);
+    document.getElementById("font-sans")?.classList.toggle("on", f === "sans");
+    document.getElementById("font-serif")?.classList.toggle("on", f === "serif");
+  }
   function setAnim(on) {
     setLS("elysia-anim-v2", on ? "1" : "0");
     document.getElementById("anim-on")?.classList.toggle("on", on);
@@ -73,6 +82,7 @@
   setTheme(getLS("elysia-color-theme", "paper"));
   setFs(fs);
   setWide(getLS("elysia-wide", "0") === "1");
+  setFont(getLS("elysia-font", "sans"));
   setAnim(getLS("elysia-anim-v2", "0") === "1");
 
   document.getElementById("rail-pref").onclick = (e) => { e.stopPropagation(); prefPop.hidden = !prefPop.hidden; };
@@ -81,10 +91,26 @@
   document.getElementById("fs-inc").onclick = () => setFs(fs + 1);
   document.getElementById("width-std").onclick = () => setWide(false);
   document.getElementById("width-wide").onclick = () => setWide(true);
+  document.getElementById("font-sans")?.addEventListener("click", () => setFont("sans"));
+  document.getElementById("font-serif")?.addEventListener("click", () => setFont("serif"));
   document.getElementById("anim-on")?.addEventListener("click", () => setAnim(true));
   document.getElementById("anim-off")?.addEventListener("click", () => setAnim(false));
   document.getElementById("zen-toggle").onclick = () => { setZen(!document.body.classList.contains("zen")); prefPop.hidden = true; };
   document.getElementById("zen-exit").onclick = () => setZen(false);
+
+  // ===== 右侧大纲 / 文献双标签切换 =====
+  function setAsideTab(tab) {
+    const t = tab === "prov" ? "prov" : "toc";
+    document.querySelectorAll("#right-aside .aside-tab[data-atab]").forEach((b) => {
+      b.classList.toggle("on", b.dataset.atab === t);
+    });
+    const tocPane = document.getElementById("aside-toc");
+    if (tocPane) tocPane.hidden = t !== "toc";
+    if (provEl) provEl.hidden = t !== "prov";
+  }
+  document.querySelectorAll("#right-aside .aside-tab[data-atab]").forEach((b) => {
+    b.onclick = () => setAsideTab(b.dataset.atab);
+  });
 
   document.getElementById("nav-collapse").onclick = () => {
     if (isMobile()) { document.body.classList.remove("mob-nav"); return; }
@@ -122,14 +148,16 @@
           <input id="ov-q" class="v-input" style="max-width:240px;flex:none" value="${esc(ovQuery)}" placeholder="筛选文章标题或关键词...">
         </div>
 
-        <div class="sec-h" style="margin-top:20px"><span>已发布文章（${filtered.length}）</span></div>
-        ${filtered.length ? filtered.map((p) => `
+        <div class="sec-h" style="margin-top:20px"><span>已公开研究专题（${filtered.length}）</span></div>
+        ${filtered.length ? filtered.map((p) => {
+          const refN = (p.references || []).length;
+          return `
           <div class="v-card clickable blog-ov-card" data-open-slug="${esc(p.slug)}">
             <div class="v-head">
               <div>
                 <div class="v-meta" style="margin-bottom:6px">
                   <span class="crumb-pill" style="margin-right:6px">${esc(p.category)}</span>
-                  ${esc(p.date)} · 约 ${p.chars} 字 · ${p.reading_minutes} 分钟
+                  ${esc(p.date)} · 约 ${p.chars} 字 · ${p.reading_minutes} 分钟${refN ? ` · ${refN} 篇文献` : ""}
                 </div>
                 <div class="v-title" style="font-size:18px">${esc(p.card_title)}</div>
               </div>
@@ -137,8 +165,8 @@
             </div>
             ${p.card_title !== p.title ? `<div class="blog-ov-sub">${esc(p.title)}</div>` : ""}
             <p class="blog-ov-excerpt">${esc(p.excerpt)}</p>
-          </div>
-        `).join("") : '<p class="v-meta" style="padding:18px 0">当前筛选条件下暂无已发布文章。</p>'}
+          </div>`;
+        }).join("") : '<p class="v-meta" style="padding:18px 0">当前筛选条件下暂无已公开专题。</p>'}
       </div>
     `;
 
@@ -223,10 +251,49 @@
     });
   }
 
+  function renderProvenance(post) {
+    if (!provEl) return;
+    const refs = post.references || [];
+    const lenses = post.lenses || [];
+    if (provCount) provCount.textContent = refs.length ? String(refs.length) : "";
+    const catBadge = { papers: "PAPER", github: "CODE", datasets: "DATA", docs: "DOC" };
+    let html = "";
+    if (refs.length) {
+      html += `<div class="prov-sec"><div class="prov-h">引用文献 (${refs.length})</div>`;
+      html += refs.map((r) => {
+        const badge = catBadge[r.category] || "REF";
+        const meta = [r.source_id, r.version].filter(Boolean).join(" · ");
+        const titleEl = r.url
+          ? `<a class="ref-title" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`
+          : `<div class="ref-title">${esc(r.title)}</div>`;
+        return `
+          <div class="ref-item">
+            <div class="ref-head">
+              <span class="ref-badge ${esc(r.category || "")}">${badge}</span>
+              ${r.url ? `<a class="ref-ext" href="${esc(r.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}
+            </div>
+            ${titleEl}
+            ${meta ? `<div class="ref-meta">${esc(meta)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+      html += `</div>`;
+    }
+    if (lenses.length) {
+      html += `<div class="prov-sec"><div class="prov-h">方法论框架 (${lenses.length})</div>`;
+      html += lenses.map((t) => `<div class="prov-item" style="cursor:default">${esc(t)}</div>`).join("");
+      html += `</div>`;
+    }
+    if (!html) {
+      html = '<p class="v-meta" style="padding:10px 6px">本篇暂未挂载独立一手文献条目。</p>';
+    }
+    provEl.innerHTML = html;
+  }
+
   function renderPost(slug) {
     const post = BY_SLUG[slug] || POSTS[0];
     if (!post) {
-      stage.innerHTML = '<article class="sheet"><p class="v-meta">暂无已发布文章。</p></article>';
+      stage.innerHTML = '<article class="sheet"><p class="v-meta">暂无已公开研究专题。</p></article>';
       return;
     }
     currentSlug = post.slug;
@@ -240,6 +307,7 @@
     const prev = pos > 0 ? siblings[pos - 1] : null;
     const next = pos >= 0 && pos + 1 < siblings.length ? siblings[pos + 1] : null;
     const hasTips = (post.html || "").includes('data-callout="tip"');
+    const refCount = (post.references || []).length;
 
     const pagerHtml = (prev || next) ? `<nav class="pager">
       ${prev ? `<a rel="prev" href="#read/${encodeURIComponent(prev.slug)}" data-slug="${esc(prev.slug)}">← 上一篇<span>${esc(prev.card_title)}</span></a>` : "<span></span>"}
@@ -255,6 +323,7 @@
             <span>${esc(post.date)}</span>
             <span>·</span>
             <span>约 ${post.chars} 字 · ${post.reading_minutes} 分钟</span>
+            ${refCount ? `<button type="button" id="open-refs-pill" class="cite-pill" title="查看本文引用的一手文献">${refCount} 篇文献</button>` : ""}
           </div>
           <div class="meta-controls">
             ${hasTips ? '<button type="button" id="toggle-tips" class="act-btn">展开答案</button>' : ""}
@@ -266,6 +335,21 @@
     `;
 
     renderToc(post.toc);
+    renderProvenance(post);
+    setAsideTab("toc");
+
+    const refsPill = document.getElementById("open-refs-pill");
+    if (refsPill) {
+      refsPill.onclick = () => {
+        if (isMobile()) {
+          document.body.classList.remove("mob-nav");
+          document.body.classList.add("mob-aside");
+        } else {
+          document.body.classList.remove("hide-aside");
+        }
+        setAsideTab("prov");
+      };
+    }
 
     const bodyEl = document.getElementById("body");
     if (window.katex) {

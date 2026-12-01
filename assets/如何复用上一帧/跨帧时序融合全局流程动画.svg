@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 468" width="920" height="468" role="img" aria-label="4步道路俯视连环动画：带自车相对距离标尺，清晰展示上一帧前20m、自车前开6m后旧记忆相对变近到前14m、当前帧货车遮挡时读记忆续上、以及输出不断轨与速度估计">
+  <defs>
+    <style>
+      .f { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+      .title { font-size: 17px; font-weight: 700; fill: #24211c; }
+      .sub { font-size: 12.5px; font-weight: 700; fill: #24211c; }
+      .lbl { font-size: 11px; fill: #4a443b; }
+      .muted { font-size: 10px; fill: #7e776c; }
+      .tag-p { font-size: 11.5px; font-weight: 700; fill: #6b21d6; }
+      .tag-k { font-size: 11.5px; font-weight: 700; fill: #be185d; }
+      .tag-g { font-size: 11.5px; font-weight: 700; fill: #15803d; }
+
+      @keyframes p1 { 0%,24%{fill:#f3e8ff;stroke:#7c3aed} 25%,100%{fill:#faf8f3;stroke:#e6dfd1} }
+      @keyframes p2 { 0%,24%{fill:#faf8f3;stroke:#e6dfd1} 25%,49%{fill:#fdf2f8;stroke:#db2777} 50%,100%{fill:#faf8f3;stroke:#e6dfd1} }
+      @keyframes p3 { 0%,49%{fill:#faf8f3;stroke:#e6dfd1} 50%,74%{fill:#f3e8ff;stroke:#7c3aed} 75%,100%{fill:#faf8f3;stroke:#e6dfd1} }
+      @keyframes p4 { 0%,74%{fill:#faf8f3;stroke:#e6dfd1} 75%,100%{fill:#ecfdf5;stroke:#16a34a} }
+
+      @keyframes s1 { 0%,24%{opacity:1} 25%,100%{opacity:0.32} }
+      @keyframes s2 { 0%,24%{opacity:0.25} 25%,49%{opacity:1} 50%,100%{opacity:0.32} }
+      @keyframes s3 { 0%,49%{opacity:0.25} 50%,74%{opacity:1} 75%,100%{opacity:0.32} }
+      @keyframes s4 { 0%,74%{opacity:0.25} 75%,100%{opacity:1} }
+      @keyframes flow { to { stroke-dashoffset: -24; } }
+
+      .pill1 { animation: p1 8s infinite; }
+      .pill2 { animation: p2 8s infinite; }
+      .pill3 { animation: p3 8s infinite; }
+      .pill4 { animation: p4 8s infinite; }
+      .st1 { animation: s1 8s infinite; }
+      .st2 { animation: s2 8s infinite; }
+      .st3 { animation: s3 8s infinite; }
+      .st4 { animation: s4 8s infinite; }
+      .dash { stroke-dasharray: 5 3; animation: flow 1.2s linear infinite; }
+    </style>
+    <linearGradient id="bg-t1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdfcf9"/>
+      <stop offset="100%" stop-color="#f7f4ec"/>
+    </linearGradient>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="ar-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8 z" fill="#db2777"/>
+    </marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8 z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-dir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8 z" fill="#4a443b"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="912" height="460" rx="16" fill="url(#bg-t1)" stroke="#e6dfd1" stroke-width="1.2"/>
+  <text x="460" y="32" text-anchor="middle" class="f title">四格道路俯视连环图（以自车为原点 0m）：跨帧记忆如何“对齐 + 抗遮挡 + 算速度”</text>
+
+  <!-- 顶部 4 阶段指示条 -->
+  <g transform="translate(24, 46)">
+    <rect x="0" y="0" width="206" height="28" rx="14" class="pill1" stroke-width="1.2"/>
+    <text x="103" y="18" text-anchor="middle" class="f tag-p">① t-1 帧：小车在车前 20m</text>
+    <rect x="220" y="0" width="206" height="28" rx="14" class="pill2" stroke-width="1.2"/>
+    <text x="323" y="18" text-anchor="middle" class="f tag-k">② 自车前开 6m：旧点变 14m</text>
+    <rect x="440" y="0" width="206" height="28" rx="14" class="pill3" stroke-width="1.2"/>
+    <text x="543" y="18" text-anchor="middle" class="f tag-p">③ t 帧：货车挡住，读记忆续上</text>
+    <rect x="660" y="0" width="212" height="28" rx="14" class="pill4" stroke-width="1.2"/>
+    <text x="766" y="18" text-anchor="middle" class="f tag-g">④ 输出：不断轨 + 算出速度</text>
+  </g>
+
+  <!-- ==================== 场景 1：t-1 上一帧（小车在前 20m，清晰可见） ==================== -->
+  <g class="st1">
+    <rect x="20" y="88" width="208" height="310" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+    <text x="124" y="109" text-anchor="middle" class="f sub" fill="#5b21b6">① 上一帧（t-1 坐标系）</text>
+
+    <!-- 道路底色（右侧为右车道，左侧为左车道） -->
+    <rect x="52" y="120" width="158" height="218" rx="8" fill="#f5f3ee" stroke="#e2dcd0"/>
+    <!-- 距离参考横虚线（20m: y=164, 14m: y=212, 0m: y=296） -->
+    <line x1="52" y1="164" x2="210" y2="164" stroke="#e5dfd3" stroke-dasharray="3 3"/>
+    <line x1="52" y1="212" x2="210" y2="212" stroke="#e5dfd3" stroke-dasharray="3 3"/>
+    <text x="48" y="168" text-anchor="end" class="mono" font-size="9" fill="#7e776c">20m</text>
+    <text x="48" y="216" text-anchor="end" class="mono" font-size="9" fill="#7e776c">14m</text>
+    <text x="48" y="300" text-anchor="end" class="mono" font-size="9" font-weight="700" fill="#24211c">0m</text>
+
+    <!-- 车道中虚线 -->
+    <line x1="131" y1="128" x2="131" y2="332" stroke="#c8c0b2" stroke-width="1.5" stroke-dasharray="7 6"/>
+    <!-- 顶部行车方向标 -->
+    <line x1="150" y1="143" x2="150" y2="126" stroke="#4a443b" stroke-width="1.5" marker-end="url(#ar-dir)"/>
+    <text x="180" y="138" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#4a443b">行车方向</text>
+
+    <!-- 相机绿色视线（无遮挡直达小车） -->
+    <line x1="166" y1="276" x2="96" y2="180" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+    <!-- 左车道：紫色小车位于前 20m（中心 y=164） -->
+    <g transform="translate(74, 142)">
+      <rect x="0" y="0" width="32" height="44" rx="7" fill="#7c3aed"/>
+      <rect x="5" y="6" width="22" height="8" rx="3" fill="#e9d5ff"/>
+      <text x="16" y="32" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#fff">小车</text>
+    </g>
+    <rect x="60" y="190" width="60" height="17" rx="8.5" fill="#ecfdf5" stroke="#86efac"/>
+    <text x="90" y="202" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#15803d">✓ 看得见</text>
+
+    <!-- 右车道：货车还在稍远右前，未挡住斜向视线 -->
+    <g transform="translate(152, 168)">
+      <rect x="0" y="0" width="36" height="54" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="5" y="5" width="26" height="9" rx="2" fill="#fde68a"/>
+      <text x="18" y="36" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#92400e">货车</text>
+    </g>
+
+    <!-- 右车道底部：自车（原点 0m） -->
+    <g transform="translate(154, 276)">
+      <rect x="0" y="0" width="32" height="46" rx="7" fill="#24211c"/>
+      <rect x="5" y="6" width="22" height="8" rx="3" fill="#94a3b8"/>
+      <text x="16" y="34" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#fff">自车</text>
+    </g>
+
+    <text x="124" y="357" text-anchor="middle" class="f lbl">记下：小车在自车前 20m</text>
+    <text x="124" y="376" text-anchor="middle" class="mono" font-size="10.5" fill="#6b21d6">存入旧记忆 Bₜ₋₁</text>
+  </g>
+
+  <!-- 连接箭头 1->2 -->
+  <line x1="230" y1="228" x2="242" y2="228" stroke="#db2777" stroke-width="2" class="dash" marker-end="url(#ar-k)"/>
+
+  <!-- ==================== 场景 2：自车向前开了 6m，旧坐标相对变近到 14m ==================== -->
+  <g class="st2">
+    <rect x="244" y="88" width="208" height="310" rx="12" fill="#ffffff" stroke="#f472b6" stroke-width="1.5"/>
+    <text x="348" y="109" text-anchor="middle" class="f sub" fill="#9d174d">② 自车前开 6m → 旧记忆拉近</text>
+
+    <rect x="276" y="120" width="158" height="218" rx="8" fill="#fdf2f8" fill-opacity="0.4" stroke="#f3d4e3"/>
+    <!-- 同样标尺：20m -> 14m -> 0m -->
+    <line x1="276" y1="164" x2="434" y2="164" stroke="#f0d5e2" stroke-dasharray="3 3"/>
+    <line x1="276" y1="212" x2="434" y2="212" stroke="#f472b6" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <text x="272" y="168" text-anchor="end" class="mono" font-size="9" fill="#9d174d">20m</text>
+    <text x="272" y="216" text-anchor="end" class="mono" font-size="9" font-weight="700" fill="#be185d">14m</text>
+    <text x="272" y="300" text-anchor="end" class="mono" font-size="9" font-weight="700" fill="#24211c">0m</text>
+
+    <line x1="355" y1="128" x2="355" y2="332" stroke="#e2cbd7" stroke-width="1.5" stroke-dasharray="7 6"/>
+    <line x1="374" y1="143" x2="374" y2="126" stroke="#4a443b" stroke-width="1.5" marker-end="url(#ar-dir)"/>
+    <text x="404" y="138" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#4a443b">行车方向</text>
+
+    <!-- t-1 记忆原位置（前 20m，虚框） -->
+    <rect x="298" y="142" width="32" height="40" rx="7" fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="314" y="166" text-anchor="middle" class="mono" font-size="9" fill="#7e776c">旧20m</text>
+
+    <!-- 粉色箭头：相对自车变近 6m（20m -> 14m） -->
+    <line x1="314" y1="184" x2="314" y2="196" stroke="#db2777" stroke-width="2.2" marker-end="url(#ar-k)"/>
+
+    <!-- 对齐后的记忆框（准确落在前 14m：中心 y=212） -->
+    <g transform="translate(298, 198)">
+      <rect x="0" y="0" width="32" height="42" rx="7" fill="#fce7f3" stroke="#db2777" stroke-width="1.8" stroke-dasharray="4 2"/>
+      <text x="16" y="19" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#9d174d">新14m</text>
+      <text x="16" y="33" text-anchor="middle" class="mono" font-size="8.5" fill="#be185d">B'ₜ₋₁</text>
+    </g>
+
+    <!-- 右侧清晰解释牌：为什么往下移？ -->
+    <rect x="362" y="176" width="66" height="58" rx="7" fill="#ffffff" stroke="#f9a8d4"/>
+    <text x="395" y="192" text-anchor="middle" class="f" font-size="9" font-weight="700" fill="#24211c">自车前开 6m</text>
+    <text x="395" y="207" text-anchor="middle" class="f" font-size="9" fill="#9d174d">相对距离</text>
+    <text x="395" y="222" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#be185d">20→14m</text>
+
+    <!-- 自车向上前进示意 -->
+    <line x1="394" y1="272" x2="394" y2="246" stroke="#24211c" stroke-width="2" marker-end="url(#ar-dir)"/>
+    <g transform="translate(378, 276)">
+      <rect x="0" y="0" width="32" height="46" rx="7" fill="#24211c"/>
+      <rect x="5" y="6" width="22" height="8" rx="3" fill="#94a3b8"/>
+      <text x="16" y="34" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#fff">自车</text>
+    </g>
+
+    <text x="348" y="357" text-anchor="middle" class="f lbl">地图原点随自车前移，旧点相对变近</text>
+    <text x="348" y="376" text-anchor="middle" class="mono" font-size="10.5" fill="#be185d">对齐旧记忆：Bₜ₋₁ → B'ₜ₋₁</text>
+  </g>
+
+  <!-- 连接箭头 2->3 -->
+  <line x1="454" y1="228" x2="466" y2="228" stroke="#7c3aed" stroke-width="2" class="dash" marker-end="url(#ar-p)"/>
+
+  <!-- ==================== 场景 3：当前帧（货车挡住视线，小车就在前 14~16m 附近） ==================== -->
+  <g class="st3">
+    <rect x="468" y="88" width="208" height="310" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="572" y="109" text-anchor="middle" class="f sub" fill="#5b21b6">③ 当前帧（t）：货车挡住视线</text>
+
+    <rect x="500" y="120" width="158" height="218" rx="8" fill="#f5f3ee" stroke="#e2dcd0"/>
+    <!-- 统一标尺：16m / 14m / 0m -->
+    <line x1="500" y1="196" x2="658" y2="196" stroke="#ddd6fe" stroke-dasharray="3 3"/>
+    <line x1="500" y1="212" x2="658" y2="212" stroke="#e5dfd3" stroke-dasharray="3 3"/>
+    <text x="496" y="200" text-anchor="end" class="mono" font-size="9" font-weight="700" fill="#6b21d6">16m</text>
+    <text x="496" y="216" text-anchor="end" class="mono" font-size="8.5" fill="#7e776c">14m</text>
+    <text x="496" y="300" text-anchor="end" class="mono" font-size="9" font-weight="700" fill="#24211c">0m</text>
+
+    <line x1="579" y1="128" x2="579" y2="332" stroke="#c8c0b2" stroke-width="1.5" stroke-dasharray="7 6"/>
+    <line x1="598" y1="143" x2="598" y2="126" stroke="#4a443b" stroke-width="1.5" marker-end="url(#ar-dir)"/>
+    <text x="628" y="138" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#4a443b">行车方向</text>
+
+    <!-- 货车遮挡形成的灰色盲区扇形（覆盖左车道 14~20m 区域） -->
+    <polygon points="576,244 606,220 562,126 502,126 502,240" fill="#94a3b8" fill-opacity="0.26"/>
+    <text x="534" y="148" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#64748b">视线盲区</text>
+
+    <!-- 紫色小车此刻就在前 16m（紧挨着第②步对齐的 14m 记忆，因为小车自己也往前开了2m） -->
+    <g transform="translate(520, 174)">
+      <rect x="0" y="0" width="32" height="44" rx="7" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 2"/>
+      <rect x="5" y="6" width="22" height="8" rx="2" fill="#ddd6fe"/>
+      <text x="16" y="32" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#5b21b6">被遮挡</text>
+    </g>
+
+    <!-- 记忆补回标注（与货车完全错开不重叠） -->
+    <rect x="506" y="224" width="60" height="19" rx="9" fill="#f3e8ff" stroke="#7c3aed"/>
+    <text x="536" y="237" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#5b21b6">靠记忆续上</text>
+
+    <!-- 货车切入自车斜前方（前 9~13m）挡住视线 -->
+    <g transform="translate(578, 214)">
+      <rect x="0" y="0" width="36" height="52" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+      <rect x="5" y="5" width="26" height="9" rx="2" fill="#fde68a"/>
+      <text x="18" y="35" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#92400e">货车</text>
+    </g>
+
+    <!-- 自车被挡住的红色截断视线 -->
+    <line x1="616" y1="276" x2="604" y2="266" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="612" y="270" class="f" font-size="11" font-weight="700" fill="#dc2626">✕</text>
+
+    <!-- 自车（原点 0m） -->
+    <g transform="translate(604, 276)">
+      <rect x="0" y="0" width="32" height="46" rx="7" fill="#24211c"/>
+      <rect x="5" y="6" width="22" height="8" rx="3" fill="#94a3b8"/>
+      <text x="16" y="34" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#fff">自车</text>
+    </g>
+
+    <text x="572" y="357" text-anchor="middle" class="f lbl">单帧看不见，但 B'ₜ₋₁ 就在 14m 旁</text>
+    <text x="572" y="376" text-anchor="middle" class="mono" font-size="10.5" fill="#5b21b6">TSA 融合历史 + 局部偏移续上</text>
+  </g>
+
+  <!-- 连接箭头 3->4 -->
+  <line x1="678" y1="228" x2="690" y2="228" stroke="#16a34a" stroke-width="2" class="dash" marker-end="url(#ar-g)"/>
+
+  <!-- ==================== 场景 4：融合输出（不断轨 + 算出速度） ==================== -->
+  <g class="st4">
+    <rect x="692" y="88" width="208" height="310" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="796" y="109" text-anchor="middle" class="f sub" fill="#15803d">④ 融合输出 Bₜ（稳且有速度）</text>
+
+    <rect x="724" y="120" width="158" height="218" rx="8" fill="#ecfdf5" fill-opacity="0.4" stroke="#bbf7d0"/>
+    <line x1="724" y1="196" x2="882" y2="196" stroke="#bbf7d0" stroke-dasharray="3 3"/>
+    <text x="720" y="200" text-anchor="end" class="mono" font-size="9" font-weight="700" fill="#15803d">16m</text>
+    <text x="720" y="300" text-anchor="end" class="mono" font-size="9" font-weight="700" fill="#24211c">0m</text>
+
+    <line x1="803" y1="128" x2="803" y2="332" stroke="#ccebd6" stroke-width="1.5" stroke-dasharray="7 6"/>
+    <line x1="822" y1="143" x2="822" y2="126" stroke="#4a443b" stroke-width="1.5" marker-end="url(#ar-dir)"/>
+    <text x="852" y="138" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#4a443b">行车方向</text>
+
+    <!-- 速度向量箭头（对齐后 14m -> 现 16m，说明小车也在往前开） -->
+    <line x1="760" y1="172" x2="760" y2="140" stroke="#16a34a" stroke-width="2.6" marker-end="url(#ar-g)"/>
+    <rect x="768" y="140" width="46" height="17" rx="6" fill="#16a34a"/>
+    <text x="791" y="152" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fff">v 速度</text>
+
+    <!-- 稳稳锁定的小车（实线绿框包紫车，位于前 16m） -->
+    <g transform="translate(744, 174)">
+      <rect x="-3" y="-3" width="38" height="50" rx="9" fill="none" stroke="#16a34a" stroke-width="2"/>
+      <rect x="0" y="0" width="32" height="44" rx="7" fill="#7c3aed"/>
+      <rect x="5" y="6" width="22" height="8" rx="2" fill="#e9d5ff"/>
+      <text x="16" y="32" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#fff">小车</text>
+    </g>
+    <rect x="730" y="226" width="60" height="18" rx="9" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="760" y="238" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#145334">✓ 不断轨</text>
+
+    <!-- 货车 -->
+    <g transform="translate(804, 214)">
+      <rect x="0" y="0" width="36" height="52" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="5" y="5" width="26" height="9" rx="2" fill="#fde68a"/>
+      <text x="18" y="35" text-anchor="middle" class="f" font-size="9.5" font-weight="700" fill="#92400e">货车</text>
+    </g>
+
+    <!-- 自车 -->
+    <g transform="translate(828, 276)">
+      <rect x="0" y="0" width="32" height="46" rx="7" fill="#24211c"/>
+      <rect x="5" y="6" width="22" height="8" rx="3" fill="#94a3b8"/>
+      <text x="16" y="34" text-anchor="middle" class="f" font-size="10" font-weight="700" fill="#fff">自车</text>
+    </g>
+
+    <text x="796" y="357" text-anchor="middle" class="f lbl">对比两帧位置，补遮挡并算车速</text>
+    <text x="796" y="376" text-anchor="middle" class="mono" font-size="10.5" fill="#15803d">缓存 Bₜ → 供 t+1 帧用</text>
+  </g>
+
+  <!-- 底部回环循环箭头 -->
+  <path d="M 796 398 L 796 420 L 124 420 L 124 402" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ar-p)"/>
+  <rect x="298" y="408" width="324" height="24" rx="12" fill="#f3e8ff" stroke="#ddd6fe"/>
+  <text x="460" y="424" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#5b21b6">同一连续行驶段内循环递推 · 切换场景时必须清空缓存</text>
+</svg>
